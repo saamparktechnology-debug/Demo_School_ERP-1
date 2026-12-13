@@ -175,9 +175,14 @@ class StudentRecordController extends Controller
         if(!$st_id){return Qs::goWithDanger();}
 
         $sr = $this->student->getRecord(['user_id' => $st_id])->first();
-        $path = Qs::getUploadPath('student').$sr->user->code;
-        Storage::exists($path) ? Storage::deleteDirectory($path) : false;
-        $this->user->delete($sr->user->id);
+        if($sr) {
+            if($sr->user) {
+                $path = Qs::getUploadPath('student').$sr->user->code;
+                Storage::exists($path) ? Storage::deleteDirectory($path) : false;
+            }
+            $sr->delete();
+        }
+        $this->user->delete($st_id);
 
         return back()->with('flash_success', __('msg.del_ok'));
     }

@@ -17,7 +17,7 @@
                         {!! Qs::getPanelOptions() !!}
                     </div>
 
-                    <div class="card-body collapse">
+                    <div class="card-body">
 
                         {{--Sheet Table--}}
                         @include('pages.support_team.marks.show.sheet')

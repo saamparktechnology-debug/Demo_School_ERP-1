@@ -142,7 +142,7 @@ class MarkController extends Controller
         $data = $req->only(['exam_id', 'my_class_id', 'section_id', 'subject_id']);
         $d2 = $req->only(['exam_id', 'my_class_id', 'section_id']);
         $d = $req->only(['my_class_id', 'section_id']);
-        $d['session'] = $data['year'] = $d2['year'] = $this->year;
+        $data['year'] = $d2['year'] = $this->year;
 
         $students = $this->student->getRecord($d)->get();
         if($students->count() < 1){

@@ -92,6 +92,17 @@
 
                 {{--Manage Students--}}
                 @if(Qs::userIsTeamSAT())
+                    <li class="nav-item nav-item-submenu {{ in_array(Route::currentRouteName(), ['attendance.index', 'attendance.report']) ? 'nav-item-expanded nav-item-open' : '' }}">
+                        <a href="#" class="nav-link"><i class="icon-calendar22"></i> <span> Attendance</span></a>
+                        <ul class="nav nav-group-sub" data-submenu-title="Manage Attendance">
+                            <li class="nav-item"><a href="{{ route('attendance.index') }}" class="nav-link {{ Route::is('attendance.index') ? 'active' : '' }}">Take Attendance</a></li>
+                            <li class="nav-item"><a href="{{ route('attendance.report') }}" class="nav-link {{ Route::is('attendance.report') ? 'active' : '' }}">Attendance Report</a></li>
+                        </ul>
+                    </li>
+                @endif
+
+                {{--Manage Students--}}
+                @if(Qs::userIsTeamSAT())
                     <li class="nav-item nav-item-submenu {{ in_array(Route::currentRouteName(), ['students.create', 'students.list', 'students.edit', 'students.show', 'students.promotion', 'students.promotion_manage', 'students.graduated']) ? 'nav-item-expanded nav-item-open' : '' }} ">
                         <a href="#" class="nav-link"><i class="icon-users"></i> <span> Students</span></a>
 

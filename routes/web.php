@@ -137,6 +137,12 @@ Route::group(['middleware' => 'auth'], function () {
 
         });
 
+        Route::group(['prefix' => 'attendance', 'middleware' => 'teamSAT'], function(){
+            Route::get('/', 'AttendanceController@index')->name('attendance.index');
+            Route::post('/', 'AttendanceController@store')->name('attendance.store');
+            Route::get('report', 'AttendanceController@report')->name('attendance.report');
+        });
+
         Route::resource('students', 'StudentRecordController');
         Route::resource('users', 'UserController');
         Route::resource('classes', 'MyClassController');

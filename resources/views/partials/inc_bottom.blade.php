@@ -41,5 +41,17 @@
 <!-- /theme JS files -->
 
 <script src=" {{ asset('assets/js/custom.js') }} "></script>
+<script>
+    (function () {
+        if (localStorage.getItem('saampark_sidebar_collapsed') === '1' && window.innerWidth >= 768) {
+            document.body.classList.add('sidebar-xs');
+        }
+        $(document).on('click', '.sidebar-main-toggle', function () {
+            setTimeout(function () {
+                localStorage.setItem('saampark_sidebar_collapsed', document.body.classList.contains('sidebar-xs') ? '1' : '0');
+            }, 50);
+        });
+    })();
+</script>
 
 @include('partials.js.custom_js')

@@ -134,7 +134,7 @@ body .navbar.navbar-dark {
 }
 
 /* True 3D Liquid Glass Cards & Page Header (Sharp #14213D Text) */
-body .card:not(.sg-stat-card):not(.form-glass-3d) {
+body .card:not(.sg-stat-card):not(.form-glass-3d):not(.card-sidebar-mobile) {
     background: var(--sg-glass-bg) !important;
     backdrop-filter: blur(28px) saturate(185%);
     -webkit-backdrop-filter: blur(28px) saturate(185%);
@@ -145,14 +145,14 @@ body .card:not(.sg-stat-card):not(.form-glass-3d) {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-body .card:not(.sg-stat-card):not(.form-glass-3d) > .card-header {
+body .card:not(.sg-stat-card):not(.form-glass-3d):not(.card-sidebar-mobile) > .card-header {
     background: var(--sg-glass-header) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.65) !important;
     border-top-left-radius: 22px !important;
     border-top-right-radius: 22px !important;
     padding: 14px 20px;
 }
-body .card:not(.sg-stat-card):not(.form-glass-3d) > .card-body {
+body .card:not(.sg-stat-card):not(.form-glass-3d):not(.card-sidebar-mobile) > .card-body {
     padding: 20px;
 }
 
@@ -365,6 +365,13 @@ body .sg-stat-card:hover {
 }
 label, .col-form-label, legend {
     color: var(--sg-navy) !important;
+}
+body .login-stage-3d h1,
+body .login-stage-3d h2,
+body .login-stage-3d h3,
+body .login-stage-3d h4,
+body .login-stage-3d label {
+    color: #ffffff !important;
 }
 .form-control, .select2-container--default .select2-selection--single {
     border-radius: 10px !important;

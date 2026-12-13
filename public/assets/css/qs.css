@@ -197,6 +197,14 @@ body .sg-stat-card:hover {
     margin: 2px 8px;
 }
 
+body .sidebar .card-sidebar-mobile {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
 /* Mobile-Friendly Drawer & Responsive Tables */
 @media (max-width: 767.98px) {
     body .sidebar-main {

@@ -350,6 +350,12 @@ class Qs
     public static function goWithDanger($to = 'dashboard', $msg = NULL)
     {
         $msg = $msg ? $msg : __('msg.rnf');
+        if ($to === 'dashboard') {
+            $prev = url()->previous();
+            if ($prev && $prev !== url()->current()) {
+                return back()->with('flash_danger', $msg);
+            }
+        }
         return self::goToRoute($to)->with('flash_danger', $msg);
     }
 

@@ -463,6 +463,11 @@ class MarkController extends Controller
 
     protected function noStudentRecord()
     {
+        $prev = url()->previous();
+        if ($prev && $prev !== url()->current()) {
+            return back()->with('flash_danger', __('msg.srnf'));
+        }
+
         return redirect()->route('dashboard')->with('flash_danger', __('msg.srnf'));
     }
 

@@ -1,8 +1,9 @@
 <div class="navbar navbar-expand-md navbar-dark">
-    <div class="mt-2 mr-5">
-        <a href="{{ route('dashboard') }}" class="d-inline-flex align-items-center">
-            <img src="{{ asset('global_assets/images/logo.png') }}" alt="{{ Qs::getSystemName() }}" style="height: 36px; width: 36px; object-fit: contain; margin-right: 10px;">
-            <h4 class="text-bold text-white mb-0">{{ Qs::getSystemName() }}</h4>
+    <div class="mt-1 mr-4">
+        <a href="{{ route('dashboard') }}" class="d-inline-flex align-items-center text-decoration-none">
+            <img src="{{ asset('global_assets/images/logo.png') }}" alt="{{ Qs::getSystemName() }}" class="sg-logo-glow" style="height: 38px; width: 38px; object-fit: contain; margin-right: 11px;">
+            <span class="sg-brand-title">{{ Qs::getSystemName() }}</span>
+            <span class="sg-brand-pill">ERP</span>
         </a>
     </div>
   {{--  <div class="navbar-brand">

@@ -1,7 +1,7 @@
 <link rel="icon" href="{{ asset('global_assets/images/favicon.png') }}">
 
 {{--<!-- Global stylesheets -->--}}
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="{{ asset('global_assets/css/icons/icomoon/styles.css') }}" rel="stylesheet" type="text/css">
     <link href=" {{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
     <link href=" {{ asset('assets/css/bootstrap_limitless.min.css') }}" rel="stylesheet" type="text/css">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="{{ asset('assets/css/bootstrap-datepicker.min.css') }}" type="text/css">
 
 {{-- Custom App CSS--}}
-<link href="{{ asset('assets/css/qs.css?v=6') }}" rel="stylesheet" type="text/css">
+<link href="{{ asset('assets/css/qs.css?v=7') }}" rel="stylesheet" type="text/css">
 
 {{--   Core JS files --}}
     <script src="{{ asset('global_assets/js/main/jquery.min.js') }} "></script>

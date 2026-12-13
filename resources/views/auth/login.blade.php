@@ -3,29 +3,29 @@
 @section('content')
     <style>
         .login-cover-saampark {
-            background: linear-gradient(135deg, rgba(11, 37, 69, 0.56) 0%, rgba(15, 23, 42, 0.44) 100%),
+            background: linear-gradient(135deg, rgba(11, 17, 32, 0.56) 0%, rgba(13, 148, 136, 0.28) 100%),
                         url("{{ asset('images/login_bg.jpg') }}") no-repeat center center / cover !important;
-            min-height: calc(100vh - 112px);
+            min-height: calc(100vh - 114px);
         }
-        .demo-btn-navy {
-            color: #0b2545;
-            border-color: #0b2545;
-            background: rgba(255, 255, 255, 0.78);
+        .demo-btn-jade {
+            color: #0f766e;
+            border-color: #0f766e;
+            background: #ffffff;
         }
-        .demo-btn-navy:hover {
+        .demo-btn-jade:hover {
             color: #ffffff;
-            background-color: #0b2545;
-            border-color: #0b2545;
+            background-color: #0f766e;
+            border-color: #0f766e;
         }
         .login-glass-card {
             width: 100%;
             max-width: 440px;
-            background: rgba(255, 255, 255, 0.78) !important;
-            backdrop-filter: blur(22px) saturate(150%);
-            -webkit-backdrop-filter: blur(22px) saturate(150%);
-            border: 1px solid rgba(255, 255, 255, 0.88) !important;
-            border-radius: 18px !important;
-            box-shadow: 0 22px 54px rgba(11, 37, 69, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+            background: rgba(255, 255, 255, 0.88) !important;
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.96) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 24px 60px rgba(11, 17, 32, 0.34), inset 0 1px 0 #ffffff !important;
         }
         .login-glass-card .form-control {
             background: rgba(255, 255, 255, 0.9);
@@ -78,9 +78,9 @@
                     <div class="card login-glass-card mb-0">
                         <div class="card-body p-4">
                             <div class="text-center mb-3">
-                                <img src="{{ asset('global_assets/images/logo.png') }}" alt="{{ Qs::getSystemName() }}" style="width: 78px; height: 78px; object-fit: contain;" class="mb-2">
-                                <h4 class="font-weight-bold text-primary mb-0">{{ Qs::getSystemName() }}</h4>
-                                <span class="d-block text-muted font-size-sm">Sign in to your portal</span>
+                                <img src="{{ asset('global_assets/images/logo.png') }}" alt="{{ Qs::getSystemName() }}" class="sg-logo-glow mb-2" style="width: 82px; height: 82px; object-fit: contain;">
+                                <h4 class="font-weight-bold mb-0" style="color: #0f172a; font-size: 22px;">{{ Qs::getSystemName() }}</h4>
+                                <span class="d-block text-muted font-size-sm">Sign in to your school portal</span>
                             </div>
 
                             @if ($errors->any())
@@ -127,7 +127,7 @@
                                     Quick Demo Login (1-Click)
                                 </div>
                                 <div class="demo-login-grid">
-                                    <button type="button" onclick="quickLogin('supriyo', 'supriyo')" class="btn demo-btn-navy demo-role-btn">
+                                    <button type="button" onclick="quickLogin('supriyo', 'supriyo')" class="btn demo-btn-jade demo-role-btn">
                                         <i class="icon-user-tie mr-1"></i> Super Admin
                                     </button>
                                     <button type="button" onclick="quickLogin('admin', 'supriyo')" class="btn btn-outline-dark demo-role-btn">

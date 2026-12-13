@@ -116,16 +116,16 @@
         }
 
         /* Right 3D Liquid Glass Login Form Card */
-        .form-glass-3d {
-            background: rgba(255, 255, 255, 0.22) !important;
-            backdrop-filter: blur(34px) saturate(200%);
-            -webkit-backdrop-filter: blur(34px) saturate(200%);
-            border: 1.5px solid rgba(255, 255, 255, 0.52) !important;
+        body .form-glass-3d.card {
+            background: rgba(11, 17, 32, 0.64) !important;
+            backdrop-filter: blur(34px) saturate(190%);
+            -webkit-backdrop-filter: blur(34px) saturate(190%);
+            border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
             border-radius: 28px !important;
             box-shadow:
-                0 32px 75px rgba(0, 0, 0, 0.38),
-                inset 0 2px 2px rgba(255, 255, 255, 0.72),
-                inset 0 -3px 8px rgba(0, 0, 0, 0.14) !important;
+                0 32px 75px rgba(0, 0, 0, 0.44),
+                inset 0 2px 2px rgba(255, 255, 255, 0.42),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.22) !important;
             color: #ffffff;
         }
         .form-glass-3d .input-group-text-3d {

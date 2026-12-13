@@ -6,11 +6,10 @@
         </div>
 
         <div class="header-elements d-none">
-            <div class="d-flex justify-content-center">
-   {{--             <a href="#" class="btn btn-link btn-float text-default"><i class="icon-bars-alt text-primary"></i><span>Statistics</span></a>
-                <a href="#" class="btn btn-link btn-float text-default"><i class="icon-calculator text-primary"></i> <span>Invoices</span></a>
-                <a href="#" class="btn btn-link btn-float text-default"><i class="icon-calendar5 text-primary"></i> <span>Schedule</span></a>--}}
-                <a href="{{ Qs::userIsSuperAdmin() ? route('settings') : '' }}" class="btn btn-link btn-float text-default"><i class="icon-arrow-down7 text-primary"></i> <span class="font-weight-semibold">Current Session: {{ Qs::getSetting('current_session') }}</span></a>
+            <div class="d-flex justify-content-center align-items-center">
+                <a href="{{ Qs::userIsSuperAdmin() ? route('settings') : '#' }}" class="btn btn-light btn-sm rounded-pill px-3 font-weight-semibold">
+                    <i class="icon-calendar2 mr-1 text-primary"></i> Session: {{ Qs::getSetting('current_session') }}
+                </a>
             </div>
         </div>
     </div>

@@ -5,7 +5,17 @@
         .login-cover-saampark {
             background: linear-gradient(135deg, rgba(15, 36, 97, 0.52) 0%, rgba(29, 78, 216, 0.36) 100%),
                         url("{{ asset('images/login_bg.jpg') }}") no-repeat center center / cover !important;
-            min-height: calc(100vh - 108px);
+            min-height: calc(100vh - 112px);
+        }
+        .demo-btn-indigo {
+            color: #4f46e5;
+            border-color: #4f46e5;
+            background: rgba(255, 255, 255, 0.72);
+        }
+        .demo-btn-indigo:hover {
+            color: #ffffff;
+            background-color: #4f46e5;
+            border-color: #4f46e5;
         }
         .login-glass-card {
             width: 100%;
@@ -120,7 +130,7 @@
                                     <button type="button" onclick="quickLogin('supriyo', 'supriyo')" class="btn btn-outline-primary demo-role-btn">
                                         <i class="icon-user-tie mr-1"></i> Super Admin
                                     </button>
-                                    <button type="button" onclick="quickLogin('admin', 'supriyo')" class="btn btn-outline-indigo demo-role-btn">
+                                    <button type="button" onclick="quickLogin('admin', 'supriyo')" class="btn demo-btn-indigo demo-role-btn">
                                         <i class="icon-user-check mr-1"></i> Admin
                                     </button>
                                     <button type="button" onclick="quickLogin('teacher', 'supriyo')" class="btn btn-outline-success demo-role-btn">

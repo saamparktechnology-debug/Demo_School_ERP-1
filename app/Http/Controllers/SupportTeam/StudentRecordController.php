@@ -31,6 +31,12 @@ class StudentRecordController extends Controller
         $this->student = $student;
    }
 
+    public function index()
+    {
+        $firstClass = $this->my_class->all()->first();
+        return $firstClass ? redirect()->route('students.list', $firstClass->id) : redirect()->route('dashboard');
+    }
+
     public function reset_pass($st_id)
     {
         $st_id = Qs::decodeHash($st_id);

@@ -211,6 +211,11 @@ body .table-striped tbody tr:nth-of-type(odd) {
 body .table tbody tr:hover {
     background-color: rgba(184, 221, 242, 0.36) !important;
 }
+body .dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--sg-navy) !important;
+    background: rgba(255, 255, 255, 0.65) !important;
+    border-radius: 8px !important;
+}
 body .dataTables_wrapper .dataTables_paginate .paginate_button.current,
 body .page-item.active .page-link {
     background: var(--sg-navy) !important;

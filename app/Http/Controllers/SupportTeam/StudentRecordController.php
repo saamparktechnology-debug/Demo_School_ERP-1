@@ -93,6 +93,37 @@ class StudentRecordController extends Controller
         return is_null($mc) ? Qs::goWithDanger() : view('pages.support_team.students.list', $data);
     }
 
+    public function id_card($sr_id)
+    {
+        $sr_id = Qs::decodeHash($sr_id);
+        if(!$sr_id){return Qs::goWithDanger();}
+
+        $sr = $this->student->getRecord(['id' => $sr_id])->with(['my_class', 'section', 'user.blood_group'])->first();
+        if(!$sr){return Qs::goWithDanger();}
+
+        $data['students'] = collect([$sr]);
+        $data['title'] = 'Student ID Card - '.$sr->user->name;
+        return view('pages.support_team.students.id_card', $data);
+    }
+
+    public function class_id_cards($class_id)
+    {
+        $mc = $this->my_class->getMC(['id' => $class_id])->first();
+        if(is_null($mc)){return Qs::goWithDanger();}
+
+        $students = $this->student->activeStudents()
+            ->where(['my_class_id' => $class_id])
+            ->with(['my_class', 'section', 'user.blood_group'])
+            ->get()
+            ->sortBy('user.name');
+
+        if($students->isEmpty()){return Qs::goWithDanger();}
+
+        $data['students'] = $students;
+        $data['title'] = 'Student ID Cards - '.$mc->name;
+        return view('pages.support_team.students.id_card', $data);
+    }
+
     public function graduated()
     {
         $data['my_classes'] = $this->my_class->all();

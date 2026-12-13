@@ -8,6 +8,7 @@
                 <img style="width: 90%; height:90%" src="{{ $sr->user->photo }}" alt="photo" class="rounded-circle">
                 <br>
                 <h3 class="mt-3">{{ $sr->user->name }}</h3>
+                <a target="_blank" href="{{ route('students.id_card', Qs::hash($sr->id)) }}" class="btn btn-primary btn-sm mt-2"><i class="icon-vcard mr-1"></i> Print ID Card</a>
             </div>
         </div>
     </div>

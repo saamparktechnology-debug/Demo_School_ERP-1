@@ -28,6 +28,8 @@ Route::group(['middleware' => 'auth'], function () {
             Route::get('graduated', 'StudentRecordController@graduated')->name('students.graduated');
             Route::put('not_graduated/{id}', 'StudentRecordController@not_graduated')->name('st.not_graduated');
             Route::get('list/{class_id}', 'StudentRecordController@listByClass')->name('students.list')->middleware('teamSAT');
+            Route::get('id_card/{sr_id}', 'StudentRecordController@id_card')->name('students.id_card')->middleware('teamSAT');
+            Route::get('id_cards/{class_id}', 'StudentRecordController@class_id_cards')->name('students.id_cards')->middleware('teamSAT');
 
             /* Promotions */
             Route::post('promote_selector', 'PromotionController@selector')->name('students.promote_selector');

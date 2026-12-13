@@ -5,7 +5,13 @@
     <div class="card">
         <div class="card-header header-elements-inline">
             <h6 class="card-title">Students List</h6>
-            {!! Qs::getPanelOptions() !!}
+            <div class="header-elements">
+                <a target="_blank" href="{{ route('students.id_cards', $my_class->id) }}" class="btn btn-primary btn-sm mr-2"><i class="icon-vcard mr-1"></i> Print All ID Cards</a>
+                <div class="list-icons">
+                    <a class="list-icons-item" data-action="collapse"></a>
+                    <a class="list-icons-item" data-action="remove"></a>
+                </div>
+            </div>
         </div>
 
         <div class="card-body">
@@ -53,6 +59,7 @@
 
                                             <div class="dropdown-menu dropdown-menu-left">
                                                 <a href="{{ route('students.show', Qs::hash($s->id)) }}" class="dropdown-item"><i class="icon-eye"></i> View Profile</a>
+                                                <a target="_blank" href="{{ route('students.id_card', Qs::hash($s->id)) }}" class="dropdown-item"><i class="icon-vcard"></i> ID Card</a>
                                                 @if(Qs::userIsTeamSA())
                                                     <a href="{{ route('students.edit', Qs::hash($s->id)) }}" class="dropdown-item"><i class="icon-pencil"></i> Edit</a>
                                                     <a href="{{ route('st.reset_pass', Qs::hash($s->user->id)) }}" class="dropdown-item"><i class="icon-lock"></i> Reset password</a>
@@ -103,6 +110,7 @@
 
                                                 <div class="dropdown-menu dropdown-menu-right">
                                                     <a href="{{ route('students.show', Qs::hash($sr->id)) }}" class="dropdown-item"><i class="icon-eye"></i> View Info</a>
+                                                    <a target="_blank" href="{{ route('students.id_card', Qs::hash($sr->id)) }}" class="dropdown-item"><i class="icon-vcard"></i> ID Card</a>
                                                     @if(Qs::userIsTeamSA())
                                                         <a href="{{ route('students.edit', Qs::hash($sr->id)) }}" class="dropdown-item"><i class="icon-pencil"></i> Edit</a>
                                                         <a href="{{ route('st.reset_pass', Qs::hash($sr->user->id)) }}" class="dropdown-item"><i class="icon-lock"></i> Reset password</a>

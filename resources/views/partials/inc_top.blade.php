@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="{{ asset('assets/css/bootstrap-datepicker.min.css') }}" type="text/css">
 
 {{-- Custom App CSS--}}
-<link href="{{ asset('assets/css/qs.css?v=15') }}" rel="stylesheet" type="text/css">
+<link href="{{ asset('assets/css/qs.css?v=16') }}" rel="stylesheet" type="text/css">
 
 {{--   Core JS files --}}
     <script src="{{ asset('global_assets/js/main/jquery.min.js') }} "></script>

@@ -91,6 +91,22 @@ body {
     transform: translateY(-1px);
     box-shadow: 0 12px 26px rgba(20, 33, 61, 0.36), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
 }
+.btn-outline-primary {
+    color: #14213d !important;
+    border-color: #14213d !important;
+}
+.btn-outline-primary:hover {
+    background: #14213d !important;
+    color: #ffffff !important;
+}
+.btn-outline-success {
+    color: #15803d !important;
+    border-color: #15803d !important;
+}
+.btn-outline-success:hover {
+    background: #15803d !important;
+    color: #ffffff !important;
+}
 .text-primary {
     color: var(--sg-navy) !important;
 }

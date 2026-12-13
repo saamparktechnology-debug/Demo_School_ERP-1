@@ -170,7 +170,7 @@
                     <div class="row">
                         @foreach($children as $child)
                             <div class="col-md-6 col-lg-4 mb-3">
-                                <div class="card sg-stat-card mb-0 border">
+                                <div class="card mb-0">
                                     <div class="card-body">
                                         <div class="d-flex align-items-center mb-3">
                                             <img src="{{ $child->user->photo }}" class="rounded-circle mr-3" style="width: 52px; height: 52px; object-fit: cover;" alt="photo">

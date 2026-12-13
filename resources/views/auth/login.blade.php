@@ -166,17 +166,17 @@
         .btn-signin-3d {
             height: 48px;
             border-radius: 14px !important;
-            background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.35) !important;
+            background: linear-gradient(180deg, #2b6cb0 0%, #14213d 100%) !important;
+            border: 1px solid rgba(184, 221, 242, 0.45) !important;
             color: #ffffff !important;
             font-weight: 700;
             font-size: 15px;
-            box-shadow: 0 10px 24px rgba(13, 148, 136, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+            box-shadow: 0 10px 24px rgba(20, 33, 61, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
             transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
         .btn-signin-3d:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 30px rgba(13, 148, 136, 0.55), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+            box-shadow: 0 14px 30px rgba(20, 33, 61, 0.55), inset 0 1.5px 1px rgba(184, 221, 242, 0.65);
         }
         .role-grid-3d {
             display: grid;

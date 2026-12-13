@@ -13,6 +13,7 @@
                 @if(Qs::userIsTeamSA())
                 <li class="nav-item"><a href="#add-tt" class="nav-link active" data-toggle="tab">Create Timetable</a></li>
                 @endif
+                <li class="nav-item"><a href="#all-ttr" class="nav-link {{ !Qs::userIsTeamSA() ? 'active' : '' }}" data-toggle="tab">All TimeTables</a></li>
                 <li class="nav-item dropdown">
                     <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Show TimeTables</a>
                     <div class="dropdown-menu dropdown-menu-right">
@@ -71,6 +72,53 @@
                 </div>
                 @endif
 
+                <div class="tab-pane fade {{ !Qs::userIsTeamSA() ? 'show active' : '' }}" id="all-ttr">
+                    <table class="table datatable-button-html5-columns">
+                        <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Type</th>
+                            <th>Year</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($tt_records as $ttr)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $ttr->name }}</td>
+                                <td>{{ $ttr->my_class->name }}</td>
+                                <td>{{ ($ttr->exam_id) ? $ttr->exam->name : 'Class TimeTable' }}</td>
+                                <td>{{ $ttr->year }}</td>
+                                <td class="text-center">
+                                    <div class="list-icons">
+                                        <div class="dropdown">
+                                            <a href="#" class="list-icons-item" data-toggle="dropdown">
+                                                <i class="icon-menu9"></i>
+                                            </a>
+
+                                            <div class="dropdown-menu dropdown-menu-right">
+                                                <a href="{{ route('ttr.show', $ttr->id) }}" class="dropdown-item"><i class="icon-eye"></i> View</a>
+                                                @if(Qs::userIsTeamSA())
+                                                    <a href="{{ route('ttr.manage', $ttr->id) }}" class="dropdown-item"><i class="icon-plus-circle2"></i> Manage</a>
+                                                    <a href="{{ route('ttr.edit', $ttr->id) }}" class="dropdown-item"><i class="icon-pencil"></i> Edit</a>
+                                                @endif
+                                                @if(Qs::userIsSuperAdmin())
+                                                    <a id="all-{{ $ttr->id }}" onclick="confirmDelete(this.id)" href="#" class="dropdown-item"><i class="icon-trash"></i> Delete</a>
+                                                    <form method="post" id="item-delete-all-{{ $ttr->id }}" action="{{ route('ttr.destroy', $ttr->id) }}" class="hidden">@csrf @method('delete')</form>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
                 @foreach($my_classes as $mc)
                     <div class="tab-pane fade" id="ttr{{ $mc->id }}">                         <table class="table datatable-button-html5-columns">
                             <thead>
@@ -89,7 +137,7 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $ttr->name }}</td>
                                     <td>{{ $ttr->my_class->name }}</td>
-                                    <td>{{ ($ttr->exam_id) ? $ttr->exam->name : 'Class TimeTable' }}
+                                    <td>{{ ($ttr->exam_id) ? $ttr->exam->name : 'Class TimeTable' }}</td>
                                     <td>{{ $ttr->year }}</td>
                                     <td class="text-center">
                                         <div class="list-icons">

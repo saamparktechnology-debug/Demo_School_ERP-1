@@ -11,6 +11,16 @@
             </div>
         </div>
             <div class="card-body">
+                @if($time_slots->isEmpty() || $days->isEmpty())
+                    <div class="alert alert-info text-center">
+                        No time slots or subjects have been added to this timetable yet.
+                        @if(Qs::userIsTeamSA())
+                            <div class="mt-2">
+                                <a href="{{ route('ttr.manage', $ttr->id) }}" class="btn btn-primary btn-sm"><i class="icon-plus-circle2 mr-1"></i> Manage Timetable (Add Time Slots &amp; Subjects)</a>
+                            </div>
+                        @endif
+                    </div>
+                @else
                 <table class="table table-responsive table-striped">
                     <thead>
                     <tr>
@@ -42,6 +52,7 @@
                 <div class="text-center mt-4">
                     <a target="_blank" href="{{ route('ttr.print', $ttr->id) }}" class="btn btn-danger btn-lg"><i class="icon-printer mr-2"></i> Print Timetable</a>
                 </div>
+                @endif
             </div>
         </div>
 

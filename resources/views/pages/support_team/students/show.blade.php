@@ -94,7 +94,7 @@
                             @endif
                             @if($sr->user->lga_id)
                             <tr>
-                                <td class="font-weight-bold">LGA</td>
+                                <td class="font-weight-bold">District </td>
                                 <td>{{$sr->user->lga->name }}</td>
                             </tr>
                             @endif

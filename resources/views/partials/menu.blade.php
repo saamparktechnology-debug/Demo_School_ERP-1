@@ -169,6 +169,11 @@
                     <li class="nav-item">
                         <a href="{{ route('subjects.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['subjects.index','subjects.edit',]) ? 'active' : '' }}"><i class="icon-pin"></i> <span>Subjects</span></a>
                     </li>
+
+                    {{--School Events--}}
+                    <li class="nav-item">
+                        <a href="{{ route('events.index') }}" class="nav-link {{ in_array(Route::currentRouteName(), ['events.index','events.edit']) ? 'active' : '' }}"><i class="icon-calendar52"></i> <span>School Events</span></a>
+                    </li>
                 @endif
 
                 {{--Exam--}}

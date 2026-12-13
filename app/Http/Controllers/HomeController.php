@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\Qs;
+use App\Models\SchoolEvent;
 use App\Repositories\UserRepo;
 
 class HomeController extends Controller
@@ -41,6 +42,7 @@ class HomeController extends Controller
         if(Qs::userIsTeamSAT()){
             $d['users'] = $this->user->getAll();
         }
+        $d['events'] = SchoolEvent::orderBy('start_date')->get();
 
         return view('pages.support_team.dashboard', $d);
     }

@@ -9,6 +9,11 @@
         </div>
 
         <div class="card-body">
+            @if(!App\Helpers\Mk::examIsLocked())
+                <div class="alert alert-warning border-0">
+                    <strong>Note:</strong> Exam Lock is currently <strong>OFF</strong>. Students and parents can view marksheets without a PIN. To require Exam PINs, turn on <strong>Lock Exam</strong> in <a href="{{ route('settings') }}" class="alert-link">System Settings</a>.
+                </div>
+            @endif
             <ul class="nav nav-tabs nav-tabs-highlight">
                 <li class="nav-item"><a href="#valid-pins" class="nav-link active" data-toggle="tab">Valid Pins</a></li>
                 <li class="nav-item"><a href="#used-pins" class="nav-link" data-toggle="tab"> Used Pins</a></li>

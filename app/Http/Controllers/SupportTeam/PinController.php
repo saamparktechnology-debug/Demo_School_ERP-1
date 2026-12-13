@@ -20,7 +20,7 @@ class PinController extends Controller
     {
         $this->pin = $pin;
         $this->user = $user;
-        $this->middleware('examIsLocked');
+        $this->middleware('examIsLocked', ['only' => ['enter_pin', 'verify']]);
         $this->middleware('teamSA', ['except' => ['verify', 'enter_pin'] ]);
     }
 

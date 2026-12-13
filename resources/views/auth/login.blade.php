@@ -3,29 +3,29 @@
 @section('content')
     <style>
         .login-cover-saampark {
-            background: linear-gradient(135deg, rgba(15, 36, 97, 0.52) 0%, rgba(29, 78, 216, 0.36) 100%),
+            background: linear-gradient(135deg, rgba(11, 37, 69, 0.56) 0%, rgba(15, 23, 42, 0.44) 100%),
                         url("{{ asset('images/login_bg.jpg') }}") no-repeat center center / cover !important;
             min-height: calc(100vh - 112px);
         }
-        .demo-btn-indigo {
-            color: #4f46e5;
-            border-color: #4f46e5;
-            background: rgba(255, 255, 255, 0.72);
+        .demo-btn-navy {
+            color: #0b2545;
+            border-color: #0b2545;
+            background: rgba(255, 255, 255, 0.78);
         }
-        .demo-btn-indigo:hover {
+        .demo-btn-navy:hover {
             color: #ffffff;
-            background-color: #4f46e5;
-            border-color: #4f46e5;
+            background-color: #0b2545;
+            border-color: #0b2545;
         }
         .login-glass-card {
             width: 100%;
             max-width: 440px;
-            background: rgba(255, 255, 255, 0.84) !important;
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.65) !important;
+            background: rgba(255, 255, 255, 0.78) !important;
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.88) !important;
             border-radius: 18px !important;
-            box-shadow: 0 20px 50px rgba(15, 36, 97, 0.28) !important;
+            box-shadow: 0 22px 54px rgba(11, 37, 69, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
         }
         .login-glass-card .form-control {
             background: rgba(255, 255, 255, 0.9);
@@ -127,10 +127,10 @@
                                     Quick Demo Login (1-Click)
                                 </div>
                                 <div class="demo-login-grid">
-                                    <button type="button" onclick="quickLogin('supriyo', 'supriyo')" class="btn btn-outline-primary demo-role-btn">
+                                    <button type="button" onclick="quickLogin('supriyo', 'supriyo')" class="btn demo-btn-navy demo-role-btn">
                                         <i class="icon-user-tie mr-1"></i> Super Admin
                                     </button>
-                                    <button type="button" onclick="quickLogin('admin', 'supriyo')" class="btn demo-btn-indigo demo-role-btn">
+                                    <button type="button" onclick="quickLogin('admin', 'supriyo')" class="btn btn-outline-dark demo-role-btn">
                                         <i class="icon-user-check mr-1"></i> Admin
                                     </button>
                                     <button type="button" onclick="quickLogin('teacher', 'supriyo')" class="btn btn-outline-success demo-role-btn">

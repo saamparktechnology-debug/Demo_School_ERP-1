@@ -115,17 +115,17 @@
             box-shadow: 0 6px 14px rgba(30, 58, 138, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.55);
         }
 
-        /* Right 3D Liquid Glass Login Form Card */
+        /* Right 3D Liquid Glass Login Form Card — matches Hero Glass Panel */
         body .form-glass-3d.card {
-            background: rgba(11, 17, 32, 0.64) !important;
-            backdrop-filter: blur(34px) saturate(190%);
-            -webkit-backdrop-filter: blur(34px) saturate(190%);
+            background: rgba(255, 255, 255, 0.12) !important;
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
             border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
             border-radius: 28px !important;
             box-shadow:
-                0 32px 75px rgba(0, 0, 0, 0.44),
-                inset 0 2px 2px rgba(255, 255, 255, 0.42),
-                inset 0 -3px 8px rgba(0, 0, 0, 0.22) !important;
+                0 30px 70px rgba(0, 0, 0, 0.35),
+                inset 0 2px 2px rgba(255, 255, 255, 0.45),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.18) !important;
             color: #ffffff;
         }
         .form-glass-3d .input-group-text-3d {

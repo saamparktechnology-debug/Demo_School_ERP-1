@@ -38,6 +38,13 @@
             @yield('content')
         </div>
 
+        <div class="navbar navbar-expand-lg navbar-light mt-auto border-top">
+            <div class="w-100 text-center py-2">
+                <span class="navbar-text">
+                    &copy; {{ date('Y') }} <strong>{{ Qs::getSystemName() }}</strong> &mdash; <strong>Saampark Technology And Research Private Limited</strong>
+                </span>
+            </div>
+        </div>
 
     </div>
 </div>

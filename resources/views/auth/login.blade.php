@@ -338,8 +338,8 @@
                             </div>
                         </div>
 
-                        <div class="text-center mt-3" style="font-size: 11.5px; color: rgba(255,255,255,0.75);">
-                            &copy; {{ date('Y') }} {{ Qs::getSystemName() }} &bull; By Supriyo
+                        <div class="text-center mt-3" style="font-size: 11.5px; color: rgba(255,255,255,0.82);">
+                            &copy; {{ date('Y') }} {{ Qs::getSystemName() }} &bull; Saampark Technology And Research Private Limited
                         </div>
                     </div>
                 </div>

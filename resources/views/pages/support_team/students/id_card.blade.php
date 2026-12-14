@@ -179,7 +179,8 @@
     @foreach($students as $sr)
         <div class="id-card">
             <div class="id-header">
-                <img src="{{ Qs::getSetting('logo') ?: asset('global_assets/images/logo.png') }}" alt="{{ Qs::getSystemName() }}">
+                @php $logoVal = Qs::getSetting('logo'); @endphp
+                <img src="{{ $logoVal ? (\Illuminate\Support\Str::startsWith($logoVal, ['http://', 'https://']) ? $logoVal : asset(ltrim($logoVal, '/'))) : asset('global_assets/images/logo.png') }}" alt="{{ Qs::getSystemName() }}">
                 <div class="id-header-text">
                     <h2>{{ Qs::getSystemName() }}</h2>
                     <p>{{ Qs::getSetting('address') }}</p>

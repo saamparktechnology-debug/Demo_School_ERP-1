@@ -4,12 +4,10 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use App\Helpers\Qs;
 use Illuminate\Support\Str;
 
 class UsersTableSeeder extends Seeder
 {
-
     /**
      * Run the database seeds.
      *
@@ -19,86 +17,121 @@ class UsersTableSeeder extends Seeder
     {
         DB::table('users')->delete();
 
-        $this->createNewUsers();
-        $this->createManyUsers( 3);
-    }
+        $password = Hash::make('supriyo');
 
-    protected function createNewUsers()
-    {
-        $password = Hash::make('supriyo'); // Default user password
-
-        $d = [
-
-            ['name' => 'Supriyo',
+        $users = [
+            [
+                'name' => 'Supriyo Naskar',
                 'email' => 'supriyo@saamparkschool.com',
                 'username' => 'supriyo',
                 'password' => $password,
                 'user_type' => 'super_admin',
+                'phone' => '+91 98300 10001',
+                'address' => 'Salt Lake Sector V, Kolkata, West Bengal',
+                'gender' => 'Male',
                 'code' => strtoupper(Str::random(10)),
                 'remember_token' => Str::random(10),
             ],
-
-            ['name' => 'Admin Supriyo',
-            'email' => 'admin@admin.com',
-            'password' => $password,
-            'user_type' => 'admin',
-            'username' => 'admin',
-            'code' => strtoupper(Str::random(10)),
-            'remember_token' => Str::random(10),
+            [
+                'name' => 'Admin Supriyo',
+                'email' => 'admin@admin.com',
+                'username' => 'admin',
+                'password' => $password,
+                'user_type' => 'admin',
+                'phone' => '+91 98300 10002',
+                'address' => 'New Town, Kolkata, West Bengal',
+                'gender' => 'Male',
+                'code' => strtoupper(Str::random(10)),
+                'remember_token' => Str::random(10),
             ],
-
-            ['name' => 'Teacher Supriyo',
+            [
+                'name' => 'Ananya Chatterjee',
                 'email' => 'teacher@teacher.com',
-                'user_type' => 'teacher',
                 'username' => 'teacher',
                 'password' => $password,
+                'user_type' => 'teacher',
+                'phone' => '+91 98300 10003',
+                'address' => 'Ballygunge, Kolkata, West Bengal',
+                'gender' => 'Female',
                 'code' => strtoupper(Str::random(10)),
                 'remember_token' => Str::random(10),
             ],
-
-            ['name' => 'Parent Supriyo',
+            [
+                'name' => 'Subhashis Sen',
                 'email' => 'parent@parent.com',
-                'user_type' => 'parent',
                 'username' => 'parent',
                 'password' => $password,
+                'user_type' => 'parent',
+                'phone' => '+91 98300 10004',
+                'address' => 'Lake Town, Kolkata, West Bengal',
+                'gender' => 'Male',
                 'code' => strtoupper(Str::random(10)),
                 'remember_token' => Str::random(10),
             ],
-
-            ['name' => 'Accountant Supriyo',
+            [
+                'name' => 'Rohan Deshmukh',
                 'email' => 'accountant@accountant.com',
-                'user_type' => 'accountant',
                 'username' => 'accountant',
                 'password' => $password,
+                'user_type' => 'accountant',
+                'phone' => '+91 98300 10005',
+                'address' => 'Howrah, West Bengal',
+                'gender' => 'Male',
+                'code' => strtoupper(Str::random(10)),
+                'remember_token' => Str::random(10),
+            ],
+            // Additional Realistic Teachers
+            [
+                'name' => 'Rajesh Verma',
+                'email' => 'rajesh.verma@saamparkschool.com',
+                'username' => 'rverma',
+                'password' => $password,
+                'user_type' => 'teacher',
+                'phone' => '+91 98300 10006',
+                'address' => 'Behala, Kolkata, West Bengal',
+                'gender' => 'Male',
+                'code' => strtoupper(Str::random(10)),
+                'remember_token' => Str::random(10),
+            ],
+            [
+                'name' => 'Priya Nair',
+                'email' => 'priya.nair@saamparkschool.com',
+                'username' => 'pnair',
+                'password' => $password,
+                'user_type' => 'teacher',
+                'phone' => '+91 98300 10007',
+                'address' => 'Gariahat, Kolkata, West Bengal',
+                'gender' => 'Female',
+                'code' => strtoupper(Str::random(10)),
+                'remember_token' => Str::random(10),
+            ],
+            // Additional Realistic Parents
+            [
+                'name' => 'Meera Mukherjee',
+                'email' => 'meera.mukherjee@saamparkschool.com',
+                'username' => 'mmukherjee',
+                'password' => $password,
+                'user_type' => 'parent',
+                'phone' => '+91 98300 10008',
+                'address' => 'Dum Dum, Kolkata, West Bengal',
+                'gender' => 'Female',
+                'code' => strtoupper(Str::random(10)),
+                'remember_token' => Str::random(10),
+            ],
+            [
+                'name' => 'Arvind Patel',
+                'email' => 'arvind.patel@saamparkschool.com',
+                'username' => 'apatel',
+                'password' => $password,
+                'user_type' => 'parent',
+                'phone' => '+91 98300 10009',
+                'address' => 'Park Street, Kolkata, West Bengal',
+                'gender' => 'Male',
                 'code' => strtoupper(Str::random(10)),
                 'remember_token' => Str::random(10),
             ],
         ];
-        DB::table('users')->insert($d);
-    }
 
-    protected function createManyUsers(int $count)
-    {
-        $data = [];
-        $user_type = Qs::getAllUserTypes(['super_admin', 'librarian', 'student']);
-
-        for($i = 1; $i <= $count; $i++){
-
-            foreach ($user_type as $k => $ut){
-
-                $data[] = ['name' => ucfirst($user_type[$k]).' '.$i,
-                    'email' => $user_type[$k].$i.'@'.$user_type[$k].'.com',
-                    'user_type' => $user_type[$k],
-                    'username' => $user_type[$k].$i,
-                    'password' => Hash::make($user_type[$k]),
-                    'code' => strtoupper(Str::random(10)),
-                    'remember_token' => Str::random(10),
-                ];
-
-            }
-
-        }
-
-        DB::table('users')->insert($data);
+        DB::table('users')->insert($users);
     }
 }

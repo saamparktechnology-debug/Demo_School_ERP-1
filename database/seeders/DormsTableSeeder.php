@@ -15,11 +15,10 @@ class DormsTableSeeder extends Seeder
     {
         DB::table('dorms')->delete();
         $data = [
-            ['name' => 'Faith Hostel'],
-            ['name' => 'Peace Hostel'],
-            ['name' => 'Grace Hostel'],
-            ['name' => 'Success Hostel'],
-            ['name' => 'Trust Hostel'],
+            ['name' => 'Vivekananda Hostel'],
+            ['name' => 'Tagore Hostel'],
+            ['name' => 'Netaji Hostel'],
+            ['name' => 'Sarojini Hostel'],
         ];
         DB::table('dorms')->insert($data);
     }

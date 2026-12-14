@@ -1,5 +1,4 @@
 <?php
-
 namespace Database\Seeders;
 
 use App\Models\MyClass;
@@ -18,39 +17,31 @@ class SubjectsTableSeeder extends Seeder
     {
         DB::table('subjects')->delete();
 
-        $this->createSubjects();
-    }
+        $teachers = User::where('user_type', 'teacher')->pluck('id')->all();
+        $classes = MyClass::orderBy('id')->get();
 
-    protected function createSubjects()
-    {
-        $subjects = ['English Language', 'Mathematics'];
-        $sub_slug = ['Eng', 'Math'];
-        $teacher_id = User::where(['user_type' => 'teacher'])->first()->id;
-        $my_classes = MyClass::all();
+        $subjectTemplates = [
+            ['name' => 'English', 'slug' => 'ENG'],
+            ['name' => 'Mathematics', 'slug' => 'MATH'],
+            ['name' => 'Science', 'slug' => 'SCI'],
+            ['name' => 'Social Studies', 'slug' => 'SST'],
+            ['name' => 'Hindi / Bengali', 'slug' => 'LANG'],
+            ['name' => 'Computer Science', 'slug' => 'CS'],
+        ];
 
-        foreach ($my_classes as $my_class) {
-
-            $data = [
-
-                [
-                    'name' => $subjects[0],
-                    'slug' => $sub_slug[0],
-                    'my_class_id' => $my_class->id,
-                    'teacher_id' => $teacher_id
-                ],
-
-                [
-                    'name' => $subjects[1],
-                    'slug' => $sub_slug[1],
-                    'my_class_id' => $my_class->id,
-                    'teacher_id' => $teacher_id
-                ],
-
-            ];
-
-            DB::table('subjects')->insert($data);
+        $data = [];
+        foreach ($classes as $cIndex => $mc) {
+            foreach ($subjectTemplates as $sIndex => $tpl) {
+                $teacherId = $teachers[($cIndex + $sIndex) % count($teachers)];
+                $data[] = [
+                    'name' => $tpl['name'],
+                    'slug' => $tpl['slug'],
+                    'my_class_id' => $mc->id,
+                    'teacher_id' => $teacherId,
+                ];
+            }
         }
 
+        DB::table('subjects')->insert($data);
     }
-
 }

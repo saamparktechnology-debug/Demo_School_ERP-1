@@ -12,7 +12,10 @@
         </a>
     </div>--}}
 
-    <div class="d-md-none">
+    <div class="d-md-none d-flex align-items-center ml-auto">
+        <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="navbar-toggler text-white" title="Logout" aria-label="Logout">
+            <i class="icon-switch2"></i>
+        </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-mobile">
             <i class="icon-tree5"></i>
         </button>
